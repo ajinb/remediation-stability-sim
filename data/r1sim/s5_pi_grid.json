@@ -1,0 +1,208 @@
+{
+ "grid": [
+  {
+   "kp": 0.05,
+   "ki": 0.0,
+   "score": 25503.333333333332,
+   "settled_share": 0.5,
+   "mean_settle": 31.666666666666668,
+   "mean_abs_tail": 54.275
+  },
+  {
+   "kp": 0.05,
+   "ki": 0.01,
+   "score": 17330.0,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 59.11666666666667
+  },
+  {
+   "kp": 0.05,
+   "ki": 0.02,
+   "score": 18099.166666666668,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 110.35000000000001
+  },
+  {
+   "kp": 0.05,
+   "ki": 0.04,
+   "score": 23496.666666666668,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 110.22500000000001
+  },
+  {
+   "kp": 0.05,
+   "ki": 0.08,
+   "score": 18938.333333333332,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 95.15000000000002
+  },
+  {
+   "kp": 0.1,
+   "ki": 0.0,
+   "score": 13059.166666666666,
+   "settled_share": 0.5,
+   "mean_settle": 14.0,
+   "mean_abs_tail": 23.61666666666667
+  },
+  {
+   "kp": 0.1,
+   "ki": 0.01,
+   "score": 6903.333333333333,
+   "settled_share": 1.0,
+   "mean_settle": 33.333333333333336,
+   "mean_abs_tail": 12.891666666666666
+  },
+  {
+   "kp": 0.1,
+   "ki": 0.02,
+   "score": 12559.166666666666,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 41.158333333333324
+  },
+  {
+   "kp": 0.1,
+   "ki": 0.04,
+   "score": 15688.333333333334,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 100.29166666666667
+  },
+  {
+   "kp": 0.1,
+   "ki": 0.08,
+   "score": 15244.166666666666,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 82.95833333333334
+  },
+  {
+   "kp": 0.15,
+   "ki": 0.0,
+   "score": 8191.666666666667,
+   "settled_share": 1.0,
+   "mean_settle": 10.666666666666666,
+   "mean_abs_tail": 13.6
+  },
+  {
+   "kp": 0.15,
+   "ki": 0.01,
+   "score": 4251.666666666667,
+   "settled_share": 1.0,
+   "mean_settle": 24.166666666666668,
+   "mean_abs_tail": 4.933333333333334
+  },
+  {
+   "kp": 0.15,
+   "ki": 0.02,
+   "score": 6782.5,
+   "settled_share": 1.0,
+   "mean_settle": 49.0,
+   "mean_abs_tail": 15.458333333333334
+  },
+  {
+   "kp": 0.15,
+   "ki": 0.04,
+   "score": 16140.833333333334,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 63.550000000000004
+  },
+  {
+   "kp": 0.15,
+   "ki": 0.08,
+   "score": 12801.666666666666,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 98.50833333333334
+  },
+  {
+   "kp": 0.2,
+   "ki": 0.0,
+   "score": 6726.666666666667,
+   "settled_share": 1.0,
+   "mean_settle": 11.666666666666666,
+   "mean_abs_tail": 9.875
+  },
+  {
+   "kp": 0.2,
+   "ki": 0.01,
+   "score": 4028.3333333333335,
+   "settled_share": 1.0,
+   "mean_settle": 19.5,
+   "mean_abs_tail": 6.616666666666667
+  },
+  {
+   "kp": 0.2,
+   "ki": 0.02,
+   "score": 5030.833333333333,
+   "settled_share": 1.0,
+   "mean_settle": 32.0,
+   "mean_abs_tail": 7.791666666666667
+  },
+  {
+   "kp": 0.2,
+   "ki": 0.04,
+   "score": 10136.666666666666,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 72.51666666666667
+  },
+  {
+   "kp": 0.2,
+   "ki": 0.08,
+   "score": 12514.166666666666,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 86.65833333333335
+  },
+  {
+   "kp": 0.3,
+   "ki": 0.0,
+   "score": 5752.5,
+   "settled_share": 1.0,
+   "mean_settle": 26.166666666666668,
+   "mean_abs_tail": 7.25
+  },
+  {
+   "kp": 0.3,
+   "ki": 0.01,
+   "score": 5085.833333333333,
+   "settled_share": 1.0,
+   "mean_settle": 32.666666666666664,
+   "mean_abs_tail": 7.941666666666666
+  },
+  {
+   "kp": 0.3,
+   "ki": 0.02,
+   "score": 6154.166666666667,
+   "settled_share": 0.5,
+   "mean_settle": 49.666666666666664,
+   "mean_abs_tail": 15.674999999999999
+  },
+  {
+   "kp": 0.3,
+   "ki": 0.04,
+   "score": 8242.5,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 47.425000000000004
+  },
+  {
+   "kp": 0.3,
+   "ki": 0.08,
+   "score": 10535.0,
+   "settled_share": 0.0,
+   "mean_settle": null,
+   "mean_abs_tail": 65.69166666666665
+  }
+ ],
+ "tuned": [
+  0.2,
+  0.01
+ ]
+}

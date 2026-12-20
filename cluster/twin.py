@@ -43,6 +43,9 @@ class _Load:
     pushed: int = 0
     owed: float = 0.0
 
+    def set_rate(self, rate: float) -> None:
+        self.rate = rate
+
     def stop(self) -> None:
         self.rate = 0.0
 
@@ -57,6 +60,8 @@ class FakeSlot:
     mu_jitter: float = 0.0         # per-pod lognormal sigma on throughput
     start_lag: float = 1.8         # seconds from scale-up patch to consuming
     stop_lag: float = 1.0          # seconds from scale-down patch to not consuming
+    start_extra_min: float = 0.0   # revision 1: extra uniform start-up time per pod (E1c plant)
+    start_extra_max: float = 0.0
     seed: int = 0
     clock: VirtualClock | None = None
     queue_f: float = 0.0
@@ -81,7 +86,8 @@ class FakeSlot:
         if replicas > len(live):
             for _ in range(replicas - len(live)):
                 m = self.mu * (self.rng.lognormvariate(0, self.mu_jitter) if self.mu_jitter else 1.0)
-                self.pods.append({"active_at": self.now() + self.start_lag, "stop_at": None, "mu": m})
+                extra = self.rng.uniform(self.start_extra_min, self.start_extra_max) if self.start_extra_max else 0.0
+                self.pods.append({"active_at": self.now() + self.start_lag + extra, "stop_at": None, "mu": m})
         elif replicas < len(live):
             # the ReplicaSet controller removes not-yet-running and newest pods first
             victims = sorted(live, key=lambda p: -p["active_at"])[: len(live) - replicas]

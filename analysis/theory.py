@@ -127,3 +127,60 @@ def fractional_phi_boundary_table(Ls=(1, 2, 3, 4, 5, 6, 8), phis=(0.0, 0.2, 0.3,
             row[f"g_star_phi{p}"] = g_star_numeric(L, p)
         rows.append(row)
     return rows
+
+
+# ------------------------------------------------------------- distributed delays
+def weights_from_start_lag(sensor_delay: int, s_min: float, s_max: float, T: float,
+                           n_grid: int = 2001) -> dict[int, float]:
+    """Delay weights c_d for e[k+1] = e[k] - g * sum_d c_d e[k-d] when new capacity
+    becomes effective S seconds after the command, S uniform on [s_min, s_max]
+    (s_min == s_max gives the fractional-actuation model with phi = S/T - floor(S/T)).
+
+    A command issued at step k is effective for the fraction clamp(m+1-S/T, 0, 1) of
+    period k+m; the increments over m are the weights, shifted by the sensor delay.
+    Revision 1 (E1c, R1.1b)."""
+    import numpy as np
+
+    S = np.linspace(s_min, s_max, n_grid) / T if s_max > s_min else np.array([s_min / T])
+    m_max = int(np.ceil(S.max())) + 1
+    F = [float(np.mean(np.clip(m + 1 - S, 0.0, 1.0))) for m in range(m_max + 1)]
+    w = {}
+    prev = 0.0
+    for m, f in enumerate(F):
+        if f - prev > 1e-12:
+            w[sensor_delay + m] = f - prev
+        prev = f
+    return w
+
+
+def spectral_radius_weights(g: float, weights: dict[int, float]) -> float:
+    import numpy as np
+
+    D = max(weights)
+    c = np.zeros(D + 2)
+    c[0], c[1] = 1.0, -1.0            # z^{D+1} - z^D
+    for d, wd in weights.items():
+        c[1 + d] += g * wd            # + g w_d z^{D-d}
+    return float(np.max(np.abs(np.roots(c))))
+
+
+def g_star_weights(weights: dict[int, float], hi: float = 10.0) -> float:
+    lo = 1e-9
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if spectral_radius_weights(mid, weights) < 1.0:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
+def weights_up_down(sensor_delay: int, up_min: float, up_max: float, down: float, T: float) -> dict[int, float]:
+    """Equal mixture of the scale-up and scale-down lag weights. A plant that adds
+    capacity slowly but removes it quickly is not linear; averaging the two lags
+    is a first-order describing-function approximation, since an oscillating loop
+    spends about half of each cycle adding capacity and half removing it.
+    The start-lag-only weights give a conservative (lower) limit. Revision 1."""
+    up = weights_from_start_lag(sensor_delay, up_min, up_max, T)
+    dn = weights_from_start_lag(sensor_delay, down, down, T)
+    return {d: 0.5 * up.get(d, 0.0) + 0.5 * dn.get(d, 0.0) for d in set(up) | set(dn)}

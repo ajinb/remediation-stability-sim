@@ -1,0 +1,86 @@
+[
+ {
+  "eps": -0.2,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": 28.69704134318007,
+  "pulse_cycle_s": 15.0,
+  "e_star_pulse_g1": 18.000000000000004
+ },
+ {
+  "eps": -0.2,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": 28.69704134318007,
+  "pulse_cycle_s": 25.0,
+  "e_star_pulse_g1": 30.000000000000004
+ },
+ {
+  "eps": -0.2,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": 28.69704134318007,
+  "pulse_cycle_s": 40.0,
+  "e_star_pulse_g1": 48.00000000000001
+ },
+ {
+  "eps": -0.1,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": 14.348520671590036,
+  "pulse_cycle_s": 15.0,
+  "e_star_pulse_g1": 9.000000000000002
+ },
+ {
+  "eps": -0.1,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": 14.348520671590036,
+  "pulse_cycle_s": 25.0,
+  "e_star_pulse_g1": 15.000000000000002
+ },
+ {
+  "eps": -0.1,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": 14.348520671590036,
+  "pulse_cycle_s": 40.0,
+  "e_star_pulse_g1": 24.000000000000004
+ },
+ {
+  "eps": 0.1,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": -14.348520671590036,
+  "pulse_cycle_s": 15.0,
+  "e_star_pulse_g1": -9.000000000000002
+ },
+ {
+  "eps": 0.1,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": -14.348520671590036,
+  "pulse_cycle_s": 25.0,
+  "e_star_pulse_g1": -15.000000000000002
+ },
+ {
+  "eps": 0.1,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": -14.348520671590036,
+  "pulse_cycle_s": 40.0,
+  "e_star_pulse_g1": -24.000000000000004
+ },
+ {
+  "eps": 0.2,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": -28.69704134318007,
+  "pulse_cycle_s": 15.0,
+  "e_star_pulse_g1": -18.000000000000004
+ },
+ {
+  "eps": 0.2,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": -28.69704134318007,
+  "pulse_cycle_s": 25.0,
+  "e_star_pulse_g1": -30.000000000000004
+ },
+ {
+  "eps": 0.2,
+  "proportional_g": 0.20908078739712715,
+  "e_ss_proportional": -28.69704134318007,
+  "pulse_cycle_s": 40.0,
+  "e_star_pulse_g1": -48.00000000000001
+ }
+]

@@ -107,13 +107,16 @@ def kube():
     return client.AppsV1Api(), client.CoreV1Api()
 
 
-def render_plant(ns: str, nodeport: int, service_time: float) -> str:
+def render_plant(ns: str, nodeport: int, service_time: float,
+                 startup_min: float = 0.0, startup_max: float = 0.0) -> str:
     tpl = string.Template((HERE / "plant.yaml.tpl").read_text())
-    return tpl.substitute(NS=ns, NODEPORT=nodeport, SERVICE_TIME=service_time)
+    return tpl.substitute(NS=ns, NODEPORT=nodeport, SERVICE_TIME=service_time,
+                          STARTUP_MIN=startup_min, STARTUP_MAX=startup_max)
 
 
-def apply_plant(ns: str, nodeport: int, service_time: float) -> None:
-    manifest = render_plant(ns, nodeport, service_time)
+def apply_plant(ns: str, nodeport: int, service_time: float,
+                startup_min: float = 0.0, startup_max: float = 0.0) -> None:
+    manifest = render_plant(ns, nodeport, service_time, startup_min, startup_max)
     env = dict(os.environ, KUBECONFIG=KUBECONFIG)
     # kubectl on this host is old, but `apply` of core objects is stable across versions.
     subprocess.run(["kubectl", "apply", "-f", "-"], input=manifest.encode(), env=env,
@@ -159,13 +162,15 @@ class Slot:
     ns: str
     nodeport: int
     service_time: float = 1.0
+    startup_min: float = 0.0     # seconds of start-up work before a worker consumes (revision 1, E1c)
+    startup_max: float = 0.0
 
     def __post_init__(self):
         self.apps, self.core = kube()
         self.redis: Redis | None = None
 
     def up(self, wait: float = 120.0) -> None:
-        apply_plant(self.ns, self.nodeport, self.service_time)
+        apply_plant(self.ns, self.nodeport, self.service_time, self.startup_min, self.startup_max)
         deadline = time.time() + wait
         while time.time() < deadline:
             d = self.apps.read_namespaced_deployment("redis", self.ns)
@@ -268,6 +273,8 @@ class RunContext:
     commanded: dict = field(default_factory=dict)  # step -> replicas in force
     last_landed_step: int | None = None
     pulse_end_step: int | None = None
+    lambda_true: float = 0.0                      # true arrival rate this step (harness only)
+    integral: float = 0.0                         # PI controller state (job-periods)
 
     def clamp(self, r: float) -> int:
         return int(max(self.r_min, min(self.r_max, round(r))))
@@ -368,6 +375,59 @@ class Predictor(Proportional):
         return ctx.clamp((ctx.arrival_rate + self.gain * e / ctx.T) / ctx.mu)
 
 
+class PI(Proportional):
+    """Proportional-integral control on the backlog error, with feedforward.
+
+    r = (lambda_hat + (kp e + ki I) / T) / mu, where I sums the visible errors.
+    Conditional integration (anti-windup): the integral is frozen while the
+    command is clamped. The integral term removes the steady offset that an
+    error in lambda_hat leaves under proportional control; it is the standard
+    controller of the control-of-computing literature (revision 1, R3.7).
+    """
+
+    name = "pi"
+
+    def __init__(self, gain: float, ki: float):
+        super().__init__(gain)
+        self.ki = ki
+        self.last_step = None
+
+    def decide(self, k, visible, ctx):
+        if not visible:
+            return None
+        obs = visible[-1]
+        e = obs.queue - ctx.setpoint
+        raw = (ctx.arrival_rate + (self.gain * e + self.ki * (ctx.integral + e)) / ctx.T) / ctx.mu
+        r = ctx.clamp(raw)
+        if obs.step != self.last_step and r == round(raw):
+            ctx.integral += e
+            self.last_step = obs.step
+        return r
+
+
+class QueueRatio(Policy):
+    """What KEDA's queue-length trigger does through the HPA: desired replicas =
+    ceil(queue / a), skipped while |desired/current - 1| <= tolerance. Used for
+    the twin's pre-registered predictions of E5; on the cluster the real KEDA and
+    HPA decide (cluster/keda.py). Gain g = mu T / a (rule R8)."""
+
+    name = "queue_ratio"
+
+    def __init__(self, a: float, tolerance: float = 0.1):
+        self.a = a
+        self.tolerance = tolerance
+
+    def decide(self, k, visible, ctx):
+        if not visible:
+            return None
+        q = visible[-1].queue
+        cur = max(1, ctx.replicas_at(k))
+        desired = math.ceil(q / self.a)
+        if abs(desired / cur - 1.0) <= self.tolerance:
+            return None
+        return ctx.clamp(desired)
+
+
 class PulseGated(Policy):
     """Event-gated pulse remediation for an integrating plant.
 
@@ -427,6 +487,56 @@ class RunConfig:
     r_max: int = 30
     seed: int = 0
     notes: str = ""
+    # revision 1 -----------------------------------------------------------
+    ki: float = 0.0                 # PI integral gain (policy "pi")
+    load_profile: str = "step"      # "step" (constant rate) | "ramp" | "sine"
+    load_amp: float = 0.0           # ramp: total rise as a fraction of arrival_rate; sine: relative amplitude
+    load_start: int = 10            # control step at which the ramp or sine starts
+    load_len: int = 24              # ramp length or sine period, in control steps
+    lambda_est: str = "exact"       # "exact" | "bias" | "ewma"
+    lambda_bias: float = 0.0        # relative error of lambda_hat when lambda_est == "bias"
+    ewma_alpha: float = 0.3         # smoothing of the arrival estimate when lambda_est == "ewma"
+
+
+def rate_at(cfg: RunConfig, k: int) -> float:
+    """True arrival rate during control step k (warm-up steps use the base rate)."""
+    base = cfg.arrival_rate
+    if cfg.load_profile == "step" or k < cfg.load_start:
+        return base
+    x = k - cfg.load_start
+    if cfg.load_profile == "ramp":
+        return base * (1.0 + cfg.load_amp * min(1.0, x / max(1, cfg.load_len)))
+    if cfg.load_profile == "sine":
+        return base * (1.0 + cfg.load_amp * math.sin(2 * math.pi * x / max(1, cfg.load_len)))
+    raise ValueError(cfg.load_profile)
+
+
+class ArrivalEstimator:
+    """lambda_hat for the controller. "exact" and "bias" use the true current rate
+    (the v1 assumption, optionally scaled); "ewma" estimates it from the delayed
+    measurements only, as arrivals = queue change + completions per period. The
+    burst counts as arrivals: a real estimator cannot tell it apart."""
+
+    def __init__(self, cfg: RunConfig):
+        self.cfg = cfg
+        self.value = cfg.arrival_rate
+        self.seen = None
+
+    def update(self, k: int, visible: list[Obs]) -> float:
+        cfg = self.cfg
+        if cfg.lambda_est == "exact":
+            return rate_at(cfg, k)
+        if cfg.lambda_est == "bias":
+            return rate_at(cfg, k) * (1.0 + cfg.lambda_bias)
+        if cfg.lambda_est == "ewma":
+            if len(visible) >= 2 and visible[-1].step != self.seen:
+                a, b = visible[-2], visible[-1]
+                dt = max(1e-6, b.t - a.t)
+                inst = max(0.0, ((b.queue - a.queue) + (b.done - a.done)) / dt)
+                self.value += cfg.ewma_alpha * (inst - self.value)
+                self.seen = b.step
+            return self.value
+        raise ValueError(cfg.lambda_est)
 
 
 def make_policy(cfg: RunConfig) -> Policy:
@@ -440,6 +550,10 @@ def make_policy(cfg: RunConfig) -> Policy:
         return Predictor(cfg.gain)
     if cfg.policy == "pulse":
         return PulseGated(cfg.gain)
+    if cfg.policy == "pi":
+        return PI(cfg.gain, cfg.ki)
+    if cfg.policy == "queue_ratio":
+        return QueueRatio(cfg.gain)        # gain field carries the target a
     raise ValueError(cfg.policy)
 
 
@@ -474,6 +588,7 @@ def run(slot, cfg: RunConfig, out: Path, policy: Policy | None = None, clock=Non
                      r_min=cfg.r_min, r_max=cfg.r_max, sensor_delay=cfg.sensor_delay,
                      dead_time=cfg.dead_time)
     commanded = r_ss
+    estimator = ArrivalEstimator(cfg)
     t0 = clock.monotonic()
     total = cfg.warmup_steps + cfg.steps
     try:
@@ -486,6 +601,11 @@ def run(slot, cfg: RunConfig, out: Path, policy: Policy | None = None, clock=Non
                     break
                 clock.sleep(min(0.05, target - now))
             lateness = clock.monotonic() - target
+
+            # load profile: the producer follows the true rate for this step
+            lam_true = rate_at(cfg, k)
+            producer.set_rate(lam_true)
+            ctx.lambda_true = lam_true
 
             # sense
             q = slot.queue()
@@ -527,6 +647,7 @@ def run(slot, cfg: RunConfig, out: Path, policy: Policy | None = None, clock=Non
 
                 # decide on the delayed view
                 visible = [o for o in ctx.history if o.step <= k - cfg.sensor_delay and o.step >= 0]
+                ctx.arrival_rate = estimator.update(k, visible)
                 decision = policy.decide(k, visible, ctx)
                 if decision is not None:
                     plan = decision if isinstance(decision, dict) else {"replicas": decision}
@@ -545,7 +666,8 @@ def run(slot, cfg: RunConfig, out: Path, policy: Policy | None = None, clock=Non
             log({"type": "step", "k": k, "t": obs.t, "lateness": round(lateness, 4),
                  "queue": q, "done": dn, "spec": spec, "ready": ready, "running": running,
                  "commanded": commanded, "decision": decision, "applied": applied,
-                 "pushed": producer.pushed})
+                 "pushed": producer.pushed, "lambda_true": lam_true,
+                 "lambda_hat": round(ctx.arrival_rate, 4)})
     finally:
         producer.stop()
         producer.join(timeout=2)

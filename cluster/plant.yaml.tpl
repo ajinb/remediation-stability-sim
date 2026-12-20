@@ -65,12 +65,22 @@ spec:
       - name: worker
         image: redis:7-alpine
         imagePullPolicy: IfNotPresent
-        env: [{name: SERVICE_TIME, value: "${SERVICE_TIME}"}]
+        env:
+        - {name: SERVICE_TIME, value: "${SERVICE_TIME}"}
+        - {name: STARTUP_MIN, value: "${STARTUP_MIN}"}
+        - {name: STARTUP_MAX, value: "${STARTUP_MAX}"}
         command: ["/bin/sh", "-c"]
+        # Revision 1 (E1c): an optional start-up phase of STARTUP_MIN..STARTUP_MAX
+        # seconds (uniform, seeded per pod) before the worker consumes, standing in
+        # for application initialisation; readiness turns true only after it.
         args:
         - |
           stop=0
           trap 'stop=1' TERM
+          seed=$$(hostname | cksum | cut -d' ' -f1)
+          d=$$(awk -v s="$$seed" -v a="$$STARTUP_MIN" -v b="$$STARTUP_MAX" 'BEGIN{srand(s); printf "%.2f", a+rand()*(b-a)}')
+          [ "$$d" != "0.00" ] && sleep "$$d"
+          touch /tmp/ready
           while [ "$$stop" = 0 ]; do
             job=$$(redis-cli -h redis --raw BLPOP jobs 1 2>/dev/null)
             if [ -n "$$job" ]; then
@@ -78,6 +88,10 @@ spec:
               redis-cli -h redis INCR stat:done >/dev/null 2>&1
             fi
           done
+        readinessProbe:
+          exec: {command: ["test", "-f", "/tmp/ready"]}
+          periodSeconds: 1
+          initialDelaySeconds: 0
         resources:
           requests: {cpu: 5m, memory: 6Mi}
           limits: {memory: 32Mi}

@@ -77,10 +77,16 @@ def metrics(path: Path, band: float = 20.0, window: int = 8) -> dict:
         "reversals": reversals,
         "tail_amplitude": (max(tail) - min(tail)) if tail else None,
         "envelope_rate": envelope_rate(e, floor=band),
-        "pod_seconds_excess": sum(max(0, s["running"] - r_ss) for s in post) * T,
+        "pod_seconds_excess": sum(max(0, s["running"] - round(s.get("lambda_true", cfg["arrival_rate"]) / cfg["mu"]))
+                                  for s in post) * T,
         "backlog_job_seconds_excess": sum(max(0, x) for x in e) * T,
         "max_lateness_s": max(s["lateness"] for s in steps) if steps else None,
         "steps": len(steps),
+        "load_profile": cfg.get("load_profile", "step"), "lambda_est": cfg.get("lambda_est", "exact"),
+        "mean_abs_error_tail": (sum(abs(x) for x in tail) / len(tail)) if tail else None,
+        "mean_error_tail": (sum(tail) / len(tail)) if tail else None,
+        "decisions": sum(1 for s in steps if s.get("decision") is not None),
+        "replica_changes": sum(1 for s in steps if s.get("applied") is not None),
     }
 
 

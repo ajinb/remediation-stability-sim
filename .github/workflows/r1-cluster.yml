@@ -1,0 +1,104 @@
+# Revision-1 cluster experiments (TCC-2026-09-0808). Each matrix job runs its own
+# kind cluster on a GitHub-hosted runner, one experiment slot, a shard of one grid.
+# Data come back as artifacts; nothing is pushed from here.
+name: r1-cluster
+
+# Runs are requested by committing .github/r1-run.json on the revision-1 branch
+# (workflow_dispatch only works once this file is on the default branch).
+on:
+  push:
+    branches: [revision-1]
+    paths: [.github/r1-run.json]
+  workflow_dispatch:
+    inputs:
+      experiments:
+        description: "comma list: smoke,e5smoke,recal,e1b,e1c,e2b,e6,e5"
+        default: "smoke"
+      reps:
+        description: "repetitions for e1b/e1c/e5 (e2b/e6 use 2)"
+        default: "3"
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+      reps: ${{ steps.m.outputs.reps }}
+    steps:
+    - uses: actions/checkout@v4
+    - id: m
+      shell: python
+      run: |
+        import json, os
+        req = {"experiments": "${{ inputs.experiments }}", "reps": "${{ inputs.reps }}"}
+        if "${{ github.event_name }}" == "push":
+            req = json.load(open(".github/r1-run.json"))
+        shards = {"smoke": 1, "e5smoke": 1, "recal": 1, "e1b": 6, "e1c": 3, "e2b": 2, "e6": 3, "e5": 5}
+        want = [e.strip() for e in str(req["experiments"]).split(",") if e.strip()]
+        inc = [{"exp": e, "shard": f"{i}/{shards[e]}", "tag": f"{e}-{i}"} for e in want for i in range(shards[e])]
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.write("matrix=" + json.dumps({"include": inc}) + "\n")
+            fh.write(f"reps={req.get('reps', 3)}\n")
+
+  run:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      STABILITY_DATA: ${{ github.workspace }}/out
+      KUBECONFIG: /home/runner/.kube/config
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.11"}
+    - run: pip install -r requirements.txt
+    - name: kind cluster
+      uses: helm/kind-action@v1
+      with:
+        cluster_name: stability-lab
+        config: cluster/kind-config.yaml
+        wait: 120s
+    - name: HPA sync period 5 s, preload image, record environment
+      run: |
+        node=stability-lab-control-plane
+        docker exec $node sed -i 's|    - kube-controller-manager|    - kube-controller-manager\n    - --horizontal-pod-autoscaler-sync-period=5s|' /etc/kubernetes/manifests/kube-controller-manager.yaml
+        for i in $(seq 1 90); do
+          kubectl -n kube-system get pods -l component=kube-controller-manager -o jsonpath='{.items[0].spec.containers[0].command}' 2>/dev/null | grep -q 'sync-period=5s' \
+            && kubectl -n kube-system wait --for=condition=Ready pod -l component=kube-controller-manager --timeout=5s >/dev/null 2>&1 && break
+          sleep 2
+        done
+        kubectl -n kube-system get pods -l component=kube-controller-manager -o jsonpath='{.items[0].spec.containers[0].command}' | tr ',' '\n' | grep autoscaler
+        docker pull -q redis:7-alpine && kind load docker-image redis:7-alpine --name stability-lab
+        mkdir -p out/env
+        { echo "runner: $(nproc) vCPU, $(free -g | awk '/Mem/{print $2}') GiB"; kind version; kubectl version; uname -a; } | tee out/env/${{ matrix.tag }}.txt
+    - name: KEDA
+      if: startsWith(matrix.exp, 'e5')
+      run: |
+        ver=$(curl -fsSL https://api.github.com/repos/kedacore/keda/releases/latest | python -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
+        echo "keda $ver" | tee -a out/env/${{ matrix.tag }}.txt
+        kubectl apply --server-side -f https://github.com/kedacore/keda/releases/download/$ver/keda-${ver#v}.yaml
+        kubectl -n keda wait --for=condition=Available deploy --all --timeout=300s
+    - name: run
+      working-directory: cluster
+      run: |
+        case "${{ matrix.exp }}" in
+          recal) python -c "import calibrate; calibrate.main('lab-1', 31001, '$STABILITY_DATA/calibration')" ;;
+          smoke|e5smoke) python experiments.py ${{ matrix.exp }} --slot 1 ;;
+          e2b|e6) python experiments.py ${{ matrix.exp }} --slot 1 --shard ${{ matrix.shard }} --reps 2 ;;
+          *) python experiments.py ${{ matrix.exp }} --slot 1 --shard ${{ matrix.shard }} --reps ${{ needs.plan.outputs.reps }} ;;
+        esac
+    - name: cluster state on failure
+      if: failure()
+      run: kubectl get all -A > out/env/${{ matrix.tag }}-state.txt 2>&1 || true
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: r1-${{ matrix.tag }}
+        path: out
+        retention-days: 90
