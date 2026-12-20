@@ -1,1 +1,1 @@
-{"experiments": "smoke,e5smoke", "reps": 1, "note": "smoke test of the revision-1 paths"}
+{"experiments": "smoke,e5smoke", "reps": 1, "note": "smoke test 2: image pulled inside the node"}

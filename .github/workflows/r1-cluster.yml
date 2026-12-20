@@ -74,7 +74,7 @@ jobs:
           sleep 2
         done
         kubectl -n kube-system get pods -l component=kube-controller-manager -o jsonpath='{.items[0].spec.containers[0].command}' | tr ',' '\n' | grep autoscaler
-        docker pull -q redis:7-alpine && kind load docker-image redis:7-alpine --name stability-lab
+        docker exec $node crictl pull docker.io/library/redis:7-alpine
         mkdir -p out/env
         { echo "runner: $(nproc) vCPU, $(free -g | awk '/Mem/{print $2}') GiB"; kind version; kubectl version; uname -a; } | tee out/env/${{ matrix.tag }}.txt
     - name: KEDA

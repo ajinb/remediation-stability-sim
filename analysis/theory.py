@@ -184,3 +184,41 @@ def weights_up_down(sensor_delay: int, up_min: float, up_max: float, down: float
     up = weights_from_start_lag(sensor_delay, up_min, up_max, T)
     dn = weights_from_start_lag(sensor_delay, down, down, T)
     return {d: 0.5 * up.get(d, 0.0) + 0.5 * dn.get(d, 0.0) for d in set(up) | set(dn)}
+
+
+# ------------------------------------------------------------- cooldown with delay
+def cooldown_rate(g: float, h: int, s: int, d: int, kappa: float = 1.0, cycles: int = 300) -> float:
+    """Per-period asymptotic growth rate of the linear cooldown loop with stale data:
+    a decision every h periods reads the deficit s periods old, its drain command
+    g*e lands d periods later and stays in force until the next one lands
+    (L = s + d). Estimated from the impulse response over the last cycles.
+    Revision 1 (R1.2): Proposition prop:cooldown assumes each decision sees the
+    full effect of the previous one; with L > 0 it does not."""
+    import numpy as np
+
+    n = h * cycles + s + d + 2
+    e = np.zeros(n)
+    e[: s + 1] = 1.0
+    c, pending = 0.0, {}
+    for k in range(s, n - 1):
+        if (k - s) % h == 0:
+            pending[k + d] = g * e[k - s]
+        if k in pending:
+            c = pending.pop(k)
+        e[k + 1] = e[k] - kappa * c
+    w = 40 * h
+    a, b = np.abs(e[-2 * w:-w]).max(), np.abs(e[-w:]).max()
+    if a == 0:
+        return 0.0
+    return float((b / a) ** (1.0 / w))
+
+
+def cooldown_limit(h: int, s: int, d: int, hi: float = 2.0) -> float:
+    lo = 1e-4
+    for _ in range(40):
+        mid = 0.5 * (lo + hi)
+        if cooldown_rate(mid, h, s, d) < 1.0:
+            lo = mid
+        else:
+            hi = mid
+    return lo
