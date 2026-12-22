@@ -11,6 +11,7 @@ S4  feedforward error and time-varying load on the twin: exact, biased and
     EWMA-estimated arrival rate; step, ramp and sine loads; proportional,
     pulse, predictor and PI controllers (R1.3, R3.5).
 S5  PI baseline: gain grid on the twin, tuned on the step load (R3.7).
+S6  steady offset of the pulse under a feedforward error, against its prediction (R1.3).
 
 All twin runs use the same harness, policies and trace format as the cluster
 (cluster/lab.py on cluster/twin.py), with the v1 calibration (mu 0.97 jobs/s,
@@ -166,6 +167,44 @@ def s5_pi_grid(seeds=range(3)) -> tuple[list[dict], tuple[float, float]]:
     return rows, (best["kp"], best["ki"])
 
 
+# -------------------------------------------------------------------------------- S6
+def s6_pulse_offset(seeds=range(4)) -> list[dict]:
+    """Steady offset of the event-gated pulse under a feedforward error. The steady
+    count is an integer, so the error that matters is delta = mu r0 - lambda with r0
+    the rounded count. Prediction at decision instants: e* = -delta C T / (g kappa),
+    C the decision cycle in periods, which contains the latency."""
+    out = []
+    for dead in (0, 2, 4):
+        for eps in (-0.2, 0.2):
+            errs, cyc = [], []
+            for s in seeds:
+                cfg = replace(BASE, run_id="s6", policy="pulse", gain=1.0, dead_time=dead, steps=140, **ESTS[f"bias{eps:+}"])
+                slot = FakeSlot(mu=0.97, mu_jitter=0.03, seed=s)
+                with tempfile.TemporaryDirectory() as d:
+                    p = Path(d) / "t.jsonl"
+                    run(slot, cfg, p, clock=VirtualClock(slot))
+                    _, steps = analyze.load(p)
+                q = {x["k"]: x["queue"] for x in steps}
+                ks = [x["k"] for x in steps if x.get("decision") is not None and x["k"] >= 60]
+                errs += [q[k - cfg.sensor_delay] - cfg.setpoint for k in ks]
+                cyc += [b - a for a, b in zip(ks, ks[1:])]
+            r0 = round(BASE.arrival_rate * (1 + eps) / BASE.mu)
+            C = sum(cyc) / len(cyc)
+            out.append({"dead_time": dead, "eps": eps, "r0": r0, "cycle": C, "measured": sum(errs) / len(errs),
+                        "predicted": -(BASE.mu * r0 - BASE.arrival_rate) * C * BASE.T, "n": len(errs)})
+    return out
+
+
+def s2b_horizon_rule(Lmax: int = 40) -> dict:
+    """min over L and the fractional part f of g*(L, f) (L + f + 1): above pi/2 means
+    H > (2/pi)(D + T) stays sufficient when D/T is not an integer (numerical check)."""
+    pts = [(theory.g_star_numeric(L, f / 20) * (L + f / 20 + 1), L, f / 20) for L in range(1, Lmax + 1) for f in range(20)]
+    v, L, f = min(pts)
+    mono = all(theory.g_star_numeric(L, f / 20) > theory.g_star_numeric(L, (f + 1) / 20 - 1e-9)
+               for L in range(1, Lmax + 1) for f in range(20))
+    return {"min_product": v, "at": [L, f], "pi_over_2": math.pi / 2, "monotone_in_f": mono, "Lmax": Lmax}
+
+
 # ------------------------------------------------------------------------------ utils
 KEEP = ("settled", "settle_steps", "peak_error", "undershoot", "queue_empty_steps", "envelope_rate",
         "pod_seconds_excess", "backlog_job_seconds_excess", "mean_abs_error_tail", "mean_error_tail",
@@ -197,6 +236,9 @@ def main() -> None:
         (out / "s1_limits.json").write_text(json.dumps(s1_limits(), indent=1))
     if want("s2"):
         (out / "s2_fractional.json").write_text(json.dumps(s2_fractional(), indent=1))
+        (out / "s2b_horizon_rule.json").write_text(json.dumps(s2b_horizon_rule(), indent=1))
+    if want("s6"):
+        (out / "s6_pulse_offset.json").write_text(json.dumps(s6_pulse_offset(), indent=1))
     if want("s3"):
         (out / "s3_cooldown.json").write_text(json.dumps(s3_cooldown(), indent=1))
     pi_gains = None

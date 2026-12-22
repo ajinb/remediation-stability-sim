@@ -25,7 +25,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "refs"
-UA = "remediation-stability-sim reference builder (mailto:ajinb@arizona.edu)"
+UA = "reference-builder/1.0"
 
 ARXIV = {
     "chen2025aiopslab": "2501.06706", "chen2025stratus": "2506.02009", "qi2026r2act": "2607.04623",
@@ -36,6 +36,8 @@ ARXIV = {
     "paul2026context": "2607.25408", "chen2026fastslow": "2604.01681", "vyas2025autonomous": "2507.07115",
     "vyas2026detection": "2606.28011", "shaikh2026temporal": "2603.28790", "kumar2026stability": "2609.14894",
     "kumar2026agentic": "2609.14898", "zhang2026rlscale": "2605.26418", "hamzeh2026mas": "2603.07607",
+    "liu2026decomposing": "2609.20874", "su2026sair": "2601.22397", "dashtbani2025stalex": "2501.18734",
+    "wen2024statuscale": "2407.10173", "chen2026sweops": "2611.06099",
 }
 DOI = {
     "serracanta2025stability": "10.1109/ACCESS.2025.3526751", "kephart2003vision": "10.1109/MC.2003.1160055",
@@ -49,6 +51,9 @@ DOI = {
     "erbe1995global": "10.1080/10236199508808016", "yu1998asymptotic": "10.1016/S0898-1221(98)80021-7",
     "berezansky2011new": "10.1080/10236190903146938", "hespanha2007survey": "10.1109/JPROC.2006.887288",
     "normeyrico2007control": "10.1007/978-1-84628-829-6", "astrom2008feedback": "10.1515/9781400828739",
+    "hayes1950roots": "10.1112/jlms/s1-25.3.226", "asl2003analysis": "10.1115/1.1568121",
+    "rzadca2020autopilot": "10.1145/3342195.3387524", "baarzi2021showar": "10.1145/3472883.3486999",
+    "zhang2021sinan": "10.1145/3445814.3446693", "nguyen2020horizontal": "10.3390/s20164621",
     "marden1949geometry": "10.1090/surv/003", "anderson1979enestrom": "10.1016/0024-3795(79)90113-7",
 }
 # Crossref's record for Normey-Rico and Camacho carries no author field; authors from the
@@ -61,17 +66,17 @@ TITLE_OVERRIDE = {"kuruklis1994asymptotic": "The asymptotic stability of $x_{n+1
 MANUAL = {
     "k8s2026hpa": "Kubernetes Documentation (2026) Horizontal Pod Autoscaling. "
                   "\\url{https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/}. "
-                  "Accessed 15 Sep 2026",
-    "keda2026redis": "KEDA Documentation (2026) Redis Lists scaler, version 2.20. "
-                     "\\url{https://keda.sh/docs/2.20/scalers/redis-lists/}. Accessed 15 Sep 2026",
-    "keda2026scaling": "KEDA Documentation (2026) Scaling Deployments, StatefulSets and Custom Resources, version 2.20. "
-                       "\\url{https://keda.sh/docs/2.20/concepts/scaling-deployments/}. Accessed 15 Sep 2026",
+                  "Accessed 22 Dec 2026",
+    "keda2026redis": "KEDA Documentation (2026) Redis Lists scaler, version 2.21. "
+                     "\\url{https://keda.sh/docs/2.21/scalers/redis-lists/}. Accessed 22 Dec 2026",
+    "keda2026scaling": "KEDA Documentation (2026) Scaling Deployments, StatefulSets and Custom Resources, version 2.21. "
+                       "\\url{https://keda.sh/docs/2.21/concepts/scaling-deployments/}. Accessed 22 Dec 2026",
     "baby2026stable": "Baby A (2026) Stable by design: a control-theoretic account of AI-driven self-healing "
                       "remediation loops. Preprint, version 0.3. "
-                      "\\url{https://cloudandsre.com/research/stable-by-design-remediation-loops/}. Accessed 15 Sep 2026",
+                      "\\url{https://cloudandsre.com/research/stable-by-design-remediation-loops/}. Accessed 22 Dec 2026",
     "baby2026sim": "Baby A (2026) remediation-stability-sim: simulator, Kubernetes harness and data for "
                    "remediation-loop stability. \\url{https://github.com/ajinb/remediation-stability-sim}. "
-                   "Accessed 15 Sep 2026",
+                   "Accessed 22 Dec 2026",
 }
 
 
@@ -80,19 +85,19 @@ IEEE_AUTHOR_OVERRIDE = {"normeyrico2007control": ["J. E. Normey-Rico", "E. F. Ca
 IEEE_MANUAL = {
     "k8s2026hpa": "Kubernetes Documentation, ``Horizontal pod autoscaling,'' 2026. [Online]. Available: "
                   "\\url{https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/} "
-                  "(accessed Sep. 15, 2026)",
-    "keda2026redis": "KEDA Documentation, ``Redis lists scaler,'' version 2.20, 2026. [Online]. Available: "
-                     "\\url{https://keda.sh/docs/2.20/scalers/redis-lists/} (accessed Sep. 15, 2026)",
+                  "(accessed Dec. 22, 2026)",
+    "keda2026redis": "KEDA Documentation, ``Redis lists scaler,'' version 2.21, 2026. [Online]. Available: "
+                     "\\url{https://keda.sh/docs/2.21/scalers/redis-lists/} (accessed Dec. 22, 2026)",
     "keda2026scaling": "KEDA Documentation, ``Scaling deployments, StatefulSets and custom resources,'' "
-                       "version 2.20, 2026. [Online]. Available: "
-                       "\\url{https://keda.sh/docs/2.20/concepts/scaling-deployments/} (accessed Sep. 15, 2026)",
+                       "version 2.21, 2026. [Online]. Available: "
+                       "\\url{https://keda.sh/docs/2.21/concepts/scaling-deployments/} (accessed Dec. 22, 2026)",
     "baby2026stable": "A. Baby, ``Stable by design: A control-theoretic account of AI-driven self-healing "
                       "remediation loops,'' preprint, version 0.3, 2026. [Online]. Available: "
                       "\\url{https://cloudandsre.com/research/stable-by-design-remediation-loops/} "
-                      "(accessed Sep. 15, 2026)",
+                      "(accessed Dec. 22, 2026)",
     "baby2026sim": "A. Baby, ``remediation-stability-sim: Simulator, harness and data for "
                    "remediation-loop stability,'' 2026. [Online]. Available: "
-                   "\\url{https://github.com/ajinb/remediation-stability-sim} (accessed Sep. 15, 2026)",
+                   "\\url{https://github.com/ajinb/remediation-stability-sim} (accessed Dec. 22, 2026)",
 }
 
 
@@ -214,6 +219,25 @@ def fmt_arxiv_ieee(key: str) -> str:
     return f"{tex(ieee_join(ieee_names_arxiv(r['authors'])))}, ``{tex(r['title'])},'' {year}, arXiv:{r['id']}"
 
 
+ABBREV = [("Proceedings of the", "Proc."), ("Proceedings of", "Proc."), ("International", "Int."),
+          ("Conference", "Conf."), ("Symposium", "Symp."), ("Transactions", "Trans."), ("Journal", "J."),
+          ("Applications", "Appl."), ("Engineering", "Eng."), ("Mathematical", "Math."), ("Mathematics", "Math."),
+          ("Computers", "Comput."), ("Computing", "Comput."), ("Computer", "Comput."), ("Systems", "Syst."),
+          ("European", "Eur."), ("Society", "Soc."), ("Architectural", "Archit."), ("Languages", "Lang."),
+          ("Programming", "Program."), ("Operating", "Oper."), ("Theoretical", "Theor."), ("Equations", "Equ."),
+          ("Difference", "Differ."), ("Dynamic", "Dyn."), ("Measurement", "Meas."), ("Performance", "Perform."),
+          ("Fifteenth", "15th")]
+
+
+def abbreviate(cont: str) -> str:
+    """IEEE abbreviates words in journal and proceedings titles; one-word titles stay whole."""
+    if " " not in cont:
+        return cont
+    for a, b in ABBREV:
+        cont = re.sub(rf"\b{a}\b", b, cont)
+    return re.sub(r"(?:\b(?:of|on|for|the|and|with)|\\&) (?:the )?", "", cont)
+
+
 def fmt_doi_ieee(key: str) -> str:
     m = fetch_doi(DOI[key])
     if key in IEEE_AUTHOR_OVERRIDE:
@@ -228,7 +252,7 @@ def fmt_doi_ieee(key: str) -> str:
         sep = " " if title.rstrip()[-1:] in "?!." else ": "
         title = f"{title}{sep}{tex(sub[0])}"
     title = TITLE_OVERRIDE.get(key, title)
-    cont = tex((m.get("container-title") or [""])[0])
+    cont = abbreviate(tex((m.get("container-title") or [""])[0]))
     typ = m.get("type")
     vol, iss, page = m.get("volume"), m.get("issue"), m.get("page")
     pages = page.replace("-", "--") if page else None
@@ -241,12 +265,12 @@ def fmt_doi_ieee(key: str) -> str:
             loc += f", no. {iss}"
         if pages:
             loc += f", pp. {pages}"
-        return f"{head}{loc}, {year}, doi: {DOI[key]}"
+        return f"{head}{loc}, {year}" + ("" if pages else f", doi: {DOI[key]}")
     if typ == "proceedings-article":
         loc = f" in \\emph{{{cont}}}, {year}"
         if pages:
             loc += f", pp. {pages}"
-        return f"{head}{loc}, doi: {DOI[key]}"
+        return f"{head}{loc}" + ("" if pages else f", doi: {DOI[key]}")
     publisher = tex(m.get("publisher", ""))
     # IEEE book entries carry title, publisher and year; the series is dropped.
     return f"{tex(ieee_join(names))}, \\emph{{{title}}}. {publisher}, {year}, doi: {DOI[key]}"

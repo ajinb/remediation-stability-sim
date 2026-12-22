@@ -1,0 +1,193 @@
+{
+ "indexed": {
+  "date-parts": [
+   [
+    2026,
+    12,
+    4
+   ]
+  ],
+  "date-time": "2026-12-04T12:39:06Z",
+  "timestamp": 1796387946960,
+  "version": "4.11.3"
+ },
+ "reference-count": 0,
+ "publisher": "Wiley",
+ "issue": "3",
+ "license": [
+  {
+   "start": {
+    "date-parts": [
+     [
+      1950,
+      7,
+      1
+     ]
+    ],
+    "date-time": "1950-07-01T00:00:00Z",
+    "timestamp": -615513600000
+   },
+   "content-version": "tdm",
+   "delay-in-days": 0,
+   "URL": "http://doi.wiley.com/10.1002/tdm_license_1.1"
+  },
+  {
+   "start": {
+    "date-parts": [
+     [
+      2016,
+      12,
+      23
+     ]
+    ],
+    "date-time": "2016-12-23T00:00:00Z",
+    "timestamp": 1482451200000
+   },
+   "content-version": "vor",
+   "delay-in-days": 24282,
+   "URL": "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+  }
+ ],
+ "content-domain": {
+  "domain": [],
+  "crossmark-restriction": false
+ },
+ "short-container-title": [
+  "Journal of the London Mathematical Society"
+ ],
+ "published-print": {
+  "date-parts": [
+   [
+    1950,
+    7
+   ]
+  ]
+ },
+ "DOI": "10.1112/jlms/s1-25.3.226",
+ "type": "journal-article",
+ "created": {
+  "date-parts": [
+   [
+    2007,
+    2,
+    13
+   ]
+  ],
+  "date-time": "2007-02-13T21:52:41Z",
+  "timestamp": 1171403561000
+ },
+ "page": "226-232",
+ "source": "Crossref",
+ "is-referenced-by-count": 286,
+ "title": [
+  "Roots of the Transcendental Equation Associated with a Certain Difference-Differential Equation"
+ ],
+ "prefix": "10.1112",
+ "volume": "s1-25",
+ "author": [
+  {
+   "given": "N. D.",
+   "family": "Hayes",
+   "sequence": "first",
+   "affiliation": [],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "member": "311",
+ "published-online": {
+  "date-parts": [
+   [
+    2016,
+    12,
+    23
+   ]
+  ]
+ },
+ "container-title": [
+  "Journal of the London Mathematical Society"
+ ],
+ "original-title": [],
+ "language": "en",
+ "link": [
+  {
+   "URL": "https://api.wiley.com/onlinelibrary/tdm/v1/articles/10.1112%2Fjlms%2Fs1-25.3.226",
+   "content-type": "application/pdf",
+   "content-version": "vor",
+   "intended-application": "text-mining"
+  },
+  {
+   "URL": "http://onlinelibrary.wiley.com/wol1/doi/10.1112/jlms/s1-25.3.226/fullpdf",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "similarity-checking"
+  }
+ ],
+ "deposited": {
+  "date-parts": [
+   [
+    2021,
+    7,
+    20
+   ]
+  ],
+  "date-time": "2021-07-20T06:09:46Z",
+  "timestamp": 1626761386000
+ },
+ "score": 1,
+ "resource": {
+  "primary": {
+   "URL": "http://doi.wiley.com/10.1112/jlms/s1-25.3.226"
+  }
+ },
+ "subtitle": [],
+ "short-title": [],
+ "issued": {
+  "date-parts": [
+   [
+    1950,
+    7
+   ]
+  ]
+ },
+ "references-count": 0,
+ "journal-issue": {
+  "issue": "3",
+  "published-print": {
+   "date-parts": [
+    [
+     1950,
+     7
+    ]
+   ]
+  }
+ },
+ "URL": "https://doi.org/10.1112/jlms/s1-25.3.226",
+ "archive": [
+  "Portico"
+ ],
+ "relation": {},
+ "ISSN": [
+  "0024-6107"
+ ],
+ "issn-type": [
+  {
+   "value": "0024-6107",
+   "type": "print"
+  }
+ ],
+ "subject": [],
+ "published": {
+  "date-parts": [
+   [
+    1950,
+    7
+   ]
+  ]
+ },
+ "fetched": "2026-12-22"
+}

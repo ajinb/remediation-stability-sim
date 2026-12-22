@@ -176,13 +176,16 @@ def fig_cluster_frontier(data: Path, out: Path) -> None:
     fig, (a, b) = plt.subplots(1, 2, figsize=(170 * MM, 64 * MM), gridspec_kw={"width_ratios": [1, 1.25]})
     # (a) measured envelope rate against predicted spectral radius
     marks = {1: "o", 2: "s", 3: "^", 5: "D"}
-    for p in sorted((data / "e1").glob("*.jsonl")):
+    import r1_verdict
+    for p in sorted((data / "e1").glob("*.jsonl")) + sorted((data / "e1b").glob("*.jsonl")):
         m = analyze.metrics(p)
         if m["envelope_rate"] is None:
             continue
+        # E1 runs carry the settling rule, the boundary runs (E1b) the pre-registered decay rule
+        good = m["settled"] if p.parent.name == "e1" else r1_verdict.verdict(p)["decays"]
         rho = th.spectral_radius(m["gain"], m["L"], 0.3, 1.0)
         a.scatter(rho, m["envelope_rate"], marker=marks[m["L"]], s=18, linewidth=0.8, zorder=3,
-                  facecolor=C[0] if m["settled"] else "white", edgecolor=C[0] if m["settled"] else C[1])
+                  facecolor=C[0] if good else "white", edgecolor=C[0] if good else C[1])
     lim = (0.85, 1.2)
     a.plot(lim, lim, color=INK2, lw=0.7, ls=(0, (2, 2)))
     a.axvline(1.0, color=INK2, lw=0.6)
@@ -192,15 +195,15 @@ def fig_cluster_frontier(data: Path, out: Path) -> None:
     from matplotlib.ticker import FormatStrFormatter
     a.yaxis.set_major_formatter(FormatStrFormatter("%.2f"))
     a.set_xlim(*lim)
-    a.set_ylim(0.85, 1.06)
-    a.set_yticks([0.85, 0.90, 0.95, 1.00, 1.05])
+    a.set_ylim(0.76, 1.06)
+    a.set_yticks([0.80, 0.85, 0.90, 0.95, 1.00, 1.05])
     a.set_xlabel("predicted spectral radius (nominal plant)")
     a.set_ylabel("measured envelope rate per period")
     a.grid(True)
     from matplotlib.lines import Line2D
     h = [Line2D([], [], marker=marks[L], ls="", mfc="none", mec=INK2, ms=4) for L in (1, 2, 3, 5)]
     h += [Line2D([], [], marker="o", ls="", mfc=C[0], mec=C[0], ms=4), Line2D([], [], marker="o", ls="", mfc="white", mec=C[1], ms=4)]
-    a.legend(h, ["$L=1$", "$L=2$", "$L=3$", "$L=5$", "settled", "did not settle"], loc="lower right",
+    a.legend(h, ["$L=1$", "$L=2$", "$L=3$", "$L=5$", "settled / decayed", "did not"], loc="lower right",
              frameon=False, ncol=2, handletextpad=0.3, columnspacing=0.8)
     panel_label(a, "a")
 
@@ -370,6 +373,65 @@ def fig_closed_loop(data: Path, out: Path) -> None:
 
 
 FIGS.update({"fig7": fig_closed_loop})
+
+
+# ------------------------------------------------------------------- revision 1: KEDA
+def fig_keda(data: Path, out: Path) -> None:
+    fig, (a, b) = plt.subplots(2, 1, figsize=(86 * MM, 80 * MM), sharex=True)
+    for run, col, ls, lab in (("e5-a2-r0", C[1], "-", "$a=2$ (1.37 of the limit)"), ("e5-a3-r0", C[0], "-", "$a=3$ (0.91)"),
+                              ("e5-a5-r0", C[2], "--", "$a=5$ (0.55)"),
+                              ("e5-a3-defaults-r0", C[6], "-.", "$a=3$, default behaviour")):
+        cfg, k, e, r = _trace(data / "e5" / f"{run}.jsonl")
+        a.plot(k * cfg["T"], e + cfg["setpoint"], color=col, ls=ls, lw=1.0, label=lab)
+        b.plot(k * cfg["T"], r, color=col, ls=ls, lw=1.0, label=lab)
+    a.set_ylabel("backlog (jobs)")
+    b.set_ylabel("replicas (HPA)")
+    b.set_xlabel("time since start of control (s)")
+    b.axhline(6.2, color=INK, lw=0.8, ls=(0, (1, 2)), label="needed at steady load")
+    a.set_xlim(0, 600)
+    for ax, lab in ((a, "a"), (b, "b")):
+        ax.grid(True)
+        panel_label(ax, lab)
+    b.legend(loc="upper center", bbox_to_anchor=(0.45, -0.42), ncol=2, frameon=False, handlelength=2.2)
+    fig.tight_layout(h_pad=0.8)
+    fig.savefig(out / "fig8_keda.pdf")
+    plt.close(fig)
+
+
+def fig_closed_loop_r1(data: Path, out: Path) -> None:
+    models = [("claude-haiku-4-5", "Haiku 4.5"), ("claude-sonnet-5", "Sonnet 5")]
+    cols = [("e3b", "stateless", "CLI, stateless"), ("e3b", "pulse", "CLI, pulse"),
+            ("e3b-api", "stateless", "API, stateless"), ("e3b-api", "pulse", "API, pulse")]
+    fig, axes = plt.subplots(2, 4, figsize=(178 * MM, 62 * MM), sharex=True, sharey=True)
+    for i, (mid, mname) in enumerate(models):
+        for j, (prefix, cond, title) in enumerate(cols):
+            ax = axes[i, j]
+            ax.axhspan(-20, 20, color="#e4e2dc", zorder=0, lw=0)
+            for rep in range(5):
+                path = data / "e3b" / f"{prefix}-{mid}-{cond}-r{rep}.jsonl"
+                if not path.exists():
+                    continue
+                recs = [json.loads(l) for l in path.read_text().splitlines()]
+                cfg = recs[0]
+                t0 = next(r for r in recs if r["type"] == "burst")["t"]
+                smp = [r for r in recs if r["type"] == "sample" and -12 <= r["t"] - t0 <= cfg["duration"]]
+                ax.plot([r["t"] - t0 for r in smp], [r["queue"] - cfg["target"] for r in smp],
+                        color=C[0] if prefix == "e3b" else C[1], lw=0.9, alpha=0.8,
+                        ls=["-", "--", "-.", ":", (0, (5, 1))][rep])
+            ax.set_title(f"{mname}: {title}", loc="left", color=INK, fontsize=6.5)
+            ax.grid(True)
+            ax.set_ylim(-155, 330)
+            ax.set_xlim(-12, 300)
+            ax.set_xticks([0, 100, 200, 300])
+    for ax in axes[1]:
+        ax.set_xlabel("time since burst (s)")
+    fig.supylabel("backlog above target (jobs)", fontsize=7, color=INK, x=0.005)
+    fig.tight_layout(h_pad=0.8, w_pad=0.5)
+    fig.savefig(out / "fig7_closed_loop.pdf")
+    plt.close(fig)
+
+
+FIGS.update({"fig7": fig_closed_loop_r1, "fig8": fig_keda})
 
 
 if __name__ == "__main__":

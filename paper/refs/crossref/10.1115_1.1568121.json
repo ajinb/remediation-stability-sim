@@ -1,0 +1,321 @@
+{
+ "indexed": {
+  "date-parts": [
+   [
+    2026,
+    12,
+    2
+   ]
+  ],
+  "date-time": "2026-12-02T14:18:10Z",
+  "timestamp": 1796221090402,
+  "version": "4.11.3"
+ },
+ "reference-count": 26,
+ "publisher": "ASME International",
+ "issue": "2",
+ "content-domain": {
+  "domain": [
+   "asmedigitalcollection.asme.org"
+  ],
+  "crossmark-restriction": true
+ },
+ "short-container-title": [],
+ "published-print": {
+  "date-parts": [
+   [
+    2003,
+    6,
+    1
+   ]
+  ]
+ },
+ "abstract": "<jats:p>A new analytic approach to obtain the complete solution for systems of delay differential equations (DDE) based on the concept of Lambert functions is presented. The similarity with the concept of the state transition matrix in linear ordinary differential equations enables the approach to be used for general classes of linear delay differential equations using the matrix form of DDEs. The solution is in the form of an infinite series of modes written in terms of Lambert functions. Stability criteria for the individual modes, free response, and forced response for delay equations in different examples are studied, and the results are presented. The new approach is applied to obtain the stability regions for the individual modes of the linearized chatter problem in turning. The results present a necessary condition to the stability in chatter for the whole system, since it only enables the study of the individual modes, and there are an infinite number of them that contribute to the stability of the system.</jats:p>",
+ "DOI": "10.1115/1.1568121",
+ "type": "journal-article",
+ "created": {
+  "date-parts": [
+   [
+    2003,
+    6,
+    5
+   ]
+  ],
+  "date-time": "2003-06-05T18:07:57Z",
+  "timestamp": 1054836477000
+ },
+ "page": "215-223",
+ "update-policy": "https://doi.org/10.1115/crossmarkpolicy-asme",
+ "source": "Crossref",
+ "is-referenced-by-count": 241,
+ "title": [
+  "Analysis of a System of Linear Delay Differential Equations"
+ ],
+ "prefix": "10.1115",
+ "volume": "125",
+ "author": [
+  {
+   "given": "Farshid Maghami",
+   "family": "Asl",
+   "sequence": "first",
+   "affiliation": [
+    {
+     "name": "Mechanical Engineering Department, University of Michigan, Ann Arbor, MI\u200948109-2125"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "A. Galip",
+   "family": "Ulsoy",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Mechanical Engineering Department, University of Michigan, Ann Arbor, MI\u200948109-2125"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "member": "33",
+ "published-online": {
+  "date-parts": [
+   [
+    2003,
+    6,
+    4
+   ]
+  ]
+ },
+ "reference": [
+  {
+   "key": "2019100520373953300_r1",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Olgac, N., Elmali, H., Hosek, M., and Renzulli, M., 1997, \u201cActive Vibration Control of Distributed Systems Using Delayed Resonator With Acceleration Feedback,\u201d ASME J. Dyn. Syst., Meas., Control, 119, pp. 380\u2013389.",
+   "DOI": "10.1115/1.2801269"
+  },
+  {
+   "key": "2019100520373953300_r2",
+   "unstructured": "Gorecki H., Fuksa, S., Grabowski, P., and Korytowski, A., 1989, Analysis and Synthesis of Time Delay Systems, John Wiley and Sons, PWN-Polish Scientific Publishers-Warszawa."
+  },
+  {
+   "key": "2019100520373953300_r3",
+   "unstructured": "Abdelrahman, M., Moore, K. L., and Naidu, D. S., 1996, \u201cGeneralized Smith Predictor for Robust Control of Nuclear Reactors with Time Delays,\u201d Proc. of the ANS International Topical Meeting on Nuclear Plant Instrumentation, Pittsburgh, PA, pp. 1\u20136."
+  },
+  {
+   "key": "2019100520373953300_r4",
+   "unstructured": "Asl, F. M., Ulsoy, A. G., and Koren, Y., 2000, \u201cDynamic Modeling and Stability of the Reconfiguration of Manufacturing Systems,\u201d Proc. of Japan-USA Symp. on Flexible Automation, Ann Arbor, MI."
+  },
+  {
+   "key": "2019100520373953300_r5",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Asl, F. M., and Ulsoy, A. G., 2002, \u201cCapacity Management in Reconfigurable Manufacturing Systems with Stochastic Market Demand,\u201d ASME Int. Mechanical Engineering Congress and Expositions, New Orleans, LA.",
+   "DOI": "10.1115/IMECE2002-32872"
+  },
+  {
+   "key": "2019100520373953300_r6",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Bellman, R., and Cooke, K. L., 1963, Differential-Difference Equations, Academic Press, New York.",
+   "DOI": "10.1063/1.3050672"
+  },
+  {
+   "key": "2019100520373953300_r7",
+   "unstructured": "Smith, O. J.\n          , 1957, \u201cCloser Control of Loops with Dead Time,\u201d Chem. Eng. Prog., 53, pp. 217\u2013219."
+  },
+  {
+   "key": "2019100520373953300_r8",
+   "unstructured": "Ulsoy, A. G., 1998, \u201cDynamic Modeling and Control of Machining Processes,\u201d Chap. 2, pp. 33\u201355, Dynamics of Material Processing and Manufacturing, by F. C. Moon, John Wiley and Sons."
+  },
+  {
+   "key": "2019100520373953300_r9",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Chen, S. G., Ulsoy, A. G., and Koren, Y., 1997, \u201cComputational Stability Analysis of Chatter in Turning,\u201d ASME J. Manuf. Sci. Eng., 119(4), pp. 457\u2013460.",
+   "DOI": "10.1115/1.2831174"
+  },
+  {
+   "key": "2019100520373953300_r10",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Arnold, R. N.\n          , 1946, \u201cThe Mechanism of Tool Vibration in the Cutting of Steel,\u201d Proc. Inst. Mech. Eng., 154(126), pp. 261\u2013284.",
+   "DOI": "10.1243/PIME_PROC_1946_154_037_02"
+  },
+  {
+   "key": "2019100520373953300_r11",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Pakdemirli, M., and Ulsoy, A. G., 1997, \u201cPerturbation Analysis of Spindle Speed Variation in Machine Tool Chatter,\u201d J. Vib. Control, 3(3), pp. 261\u2013278.",
+   "DOI": "10.1177/107754639700300302"
+  },
+  {
+   "key": "2019100520373953300_r12",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Olgac, N., and Hosek, M., 1998, \u201cNew Perspective and Analysis for Regenerative Machine Tool Chatter,\u201d Journal of Machine Tools and Manufacture, 38(7), pp. 783\u2013798.",
+   "DOI": "10.1016/S0890-6955(97)00062-X"
+  },
+  {
+   "key": "2019100520373953300_r13",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Olgac, N., and Sipahi, R., 2002, \u201cAn Exact Method for the Stability Analysis of Time-Delayed LTI Systems,\u201d IEEE Trans. Autom. Control, 47(5), pp. 793\u2013797.",
+   "DOI": "10.1109/TAC.2002.1000275"
+  },
+  {
+   "key": "2019100520373953300_r14",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Lam, J.\n          , 1991, \u201cBalanced Realization of Pade Approximants of e\u2212sT (All-Pass Case),\u201d IEEE Trans. Autom. Control, 36(9), pp. 1096\u20131110.",
+   "DOI": "10.1109/9.83547"
+  },
+  {
+   "key": "2019100520373953300_r15",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Lam, J.\n          , 1993, \u201cModel Reduction of Delay Systems Using Pade Approximants,\u201d Int. J. Control, 57(2), pp. 377\u2013391.",
+   "DOI": "10.1080/00207179308934394"
+  },
+  {
+   "key": "2019100520373953300_r16",
+   "unstructured": "Golub, G. H., and Van Loan, C. F., 1989, Matrix Computations, Johns Hopkins Univ. Press, Baltimore."
+  },
+  {
+   "key": "2019100520373953300_r17",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Guglielmi, N., and Hairer, E., 1999, \u201cOrder Stars and Stability for Delay Differential Equations,\u201d Numer. Math., 83(3), pp. 371\u2013383.",
+   "DOI": "10.1007/s002110050454"
+  },
+  {
+   "key": "2019100520373953300_r18",
+   "unstructured": "Falbo, C. E., 1995, \u201cAnalytic and Numerical Solutions to the Delay Differential Equations,\u201d Joint Meeting of the Northern and Southern California Sections of the MAA, San Luis Obispo, CA."
+  },
+  {
+   "key": "2019100520373953300_r19",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Wright, E. M.\n          , 1946, \u201cThe Non-Linear Difference-Differential Equation,\u201d Q. J. Math., 17, pp. 245\u2013252.",
+   "DOI": "10.1093/qmath/os-17.1.245"
+  },
+  {
+   "key": "2019100520373953300_r20",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Wright, E. M.\n          , 1948, \u201cThe Linear Difference-Differential Equation With Asymptotically Constant Coefficients,\u201d Am. J. Math., 70(2), pp. 221\u2013238.",
+   "DOI": "10.2307/2372324"
+  },
+  {
+   "key": "2019100520373953300_r21",
+   "unstructured": "Lambert, J. H., 1758, \u201cObservationes Varies in Mathesin Puram,\u201d Acta Helvetica, Physico-mathematico-anatomico-botanico-medica, 3, pp. 128\u2013168."
+  },
+  {
+   "key": "2019100520373953300_r22",
+   "unstructured": "Euler, L.\n          , 1777, \u201cDeformulis exponentialibus replicatis,\u201d Leonardo Euleri Opera Omnia, 1(15), pp. 268\u2013297."
+  },
+  {
+   "key": "2019100520373953300_r23",
+   "unstructured": "Caratheodory, C., 1954, Theory of Functions of a Complex Variable, Chelsea, New York, 1954."
+  },
+  {
+   "key": "2019100520373953300_r24",
+   "unstructured": "De Bruijn, N. G., 1961, Asymptotic Methods in Analysis, North-Holland."
+  },
+  {
+   "key": "2019100520373953300_r25",
+   "unstructured": "Graham R. L., Knuth, D. E., and Patashnik, O., 1994, Concrete Mathematics. Addison-Wesley."
+  },
+  {
+   "key": "2019100520373953300_r26",
+   "doi-asserted-by": "crossref",
+   "unstructured": "Corless, R. M., Jeffrey, D. J., and Knuth, D. E., 1997, \u201cA Sequence of Series for the Lambert Function,\u201d Proc. ISSAC \u201997, Maui, pp. 197\u2013204.",
+   "DOI": "10.1145/258726.258783"
+  }
+ ],
+ "container-title": [
+  "Journal of Dynamic Systems, Measurement, and Control"
+ ],
+ "original-title": [],
+ "language": "en",
+ "link": [
+  {
+   "URL": "http://asmedigitalcollection.asme.org/dynamicsystems/article-pdf/125/2/215/5543703/215_1.pdf",
+   "content-type": "application/pdf",
+   "content-version": "vor",
+   "intended-application": "syndication"
+  },
+  {
+   "URL": "http://asmedigitalcollection.asme.org/dynamicsystems/article-pdf/125/2/215/5543703/215_1.pdf",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "similarity-checking"
+  }
+ ],
+ "deposited": {
+  "date-parts": [
+   [
+    2019,
+    10,
+    5
+   ]
+  ],
+  "date-time": "2019-10-05T20:37:49Z",
+  "timestamp": 1570307869000
+ },
+ "score": 1,
+ "resource": {
+  "primary": {
+   "URL": "https://asmedigitalcollection.asme.org/dynamicsystems/article/125/2/215/478602/Analysis-of-a-System-of-Linear-Delay-Differential"
+  }
+ },
+ "subtitle": [],
+ "short-title": [],
+ "issued": {
+  "date-parts": [
+   [
+    2003,
+    6,
+    1
+   ]
+  ]
+ },
+ "references-count": 26,
+ "journal-issue": {
+  "issue": "2",
+  "published-print": {
+   "date-parts": [
+    [
+     2003,
+     6,
+     1
+    ]
+   ]
+  }
+ },
+ "URL": "https://doi.org/10.1115/1.1568121",
+ "relation": {},
+ "ISSN": [
+  "0022-0434",
+  "1528-9028"
+ ],
+ "issn-type": [
+  {
+   "value": "0022-0434",
+   "type": "print"
+  },
+  {
+   "value": "1528-9028",
+   "type": "electronic"
+  }
+ ],
+ "subject": [],
+ "published": {
+  "date-parts": [
+   [
+    2003,
+    6,
+    1
+   ]
+  ]
+ },
+ "fetched": "2026-12-22"
+}

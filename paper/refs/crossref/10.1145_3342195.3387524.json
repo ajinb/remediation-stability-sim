@@ -1,0 +1,570 @@
+{
+ "indexed": {
+  "date-parts": [
+   [
+    2026,
+    12,
+    20
+   ]
+  ],
+  "date-time": "2026-12-20T09:23:50Z",
+  "timestamp": 1797758630312,
+  "version": "4.11.3"
+ },
+ "publisher-location": "New York, NY, USA",
+ "reference-count": 38,
+ "publisher": "ACM",
+ "license": [
+  {
+   "start": {
+    "date-parts": [
+     [
+      2020,
+      4,
+      15
+     ]
+    ],
+    "date-time": "2020-04-15T00:00:00Z",
+    "timestamp": 1586908800000
+   },
+   "content-version": "vor",
+   "delay-in-days": 0,
+   "URL": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "content-domain": {
+  "domain": [
+   "dl.acm.org"
+  ],
+  "crossmark-restriction": true
+ },
+ "short-container-title": [],
+ "published-print": {
+  "date-parts": [
+   [
+    2020,
+    4,
+    15
+   ]
+  ]
+ },
+ "DOI": "10.1145/3342195.3387524",
+ "type": "proceedings-article",
+ "created": {
+  "date-parts": [
+   [
+    2020,
+    5,
+    4
+   ]
+  ],
+  "date-time": "2020-05-04T07:19:58Z",
+  "timestamp": 1588576798000
+ },
+ "page": "1-16",
+ "update-policy": "https://doi.org/10.1145/crossmark-policy",
+ "source": "Crossref",
+ "is-referenced-by-count": 326,
+ "title": [
+  "Autopilot"
+ ],
+ "prefix": "10.1145",
+ "author": [
+  {
+   "given": "Krzysztof",
+   "family": "Rzadca",
+   "sequence": "first",
+   "affiliation": [
+    {
+     "name": "Google + Univ. of Warsaw"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Pawel",
+   "family": "Findeisen",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Jacek",
+   "family": "Swiderski",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Przemyslaw",
+   "family": "Zych",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Przemyslaw",
+   "family": "Broniek",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Jarek",
+   "family": "Kusmierek",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Pawel",
+   "family": "Nowak",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Beata",
+   "family": "Strack",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Piotr",
+   "family": "Witusowski",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "Steven",
+   "family": "Hand",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  },
+  {
+   "given": "John",
+   "family": "Wilkes",
+   "sequence": "additional",
+   "affiliation": [
+    {
+     "name": "Google"
+    }
+   ],
+   "role": [
+    {
+     "vocabulary": "crossref",
+     "role": "author"
+    }
+   ]
+  }
+ ],
+ "member": "320",
+ "published-online": {
+  "date-parts": [
+   [
+    2020,
+    4,
+    17
+   ]
+  ]
+ },
+ "reference": [
+  {
+   "key": "e_1_3_2_1_1_1",
+   "first-page": "469",
+   "volume-title": "14th USENIX Symposium on Networked Systems Design and Implementation (NSDI'17)",
+   "author": "Alipourfard O.",
+   "year": "2017",
+   "unstructured": "O. Alipourfard , H. H. Liu , J. Chen , S. Venkataraman , M. Yu , and M. Zhang . Cherrypick: adaptively unearthing the best cloud configurations for big data analytics . In 14th USENIX Symposium on Networked Systems Design and Implementation (NSDI'17) , pages 469 -- 482 , 2017 . O. Alipourfard, H. H. Liu, J. Chen, S. Venkataraman, M. Yu, and M. Zhang. Cherrypick: adaptively unearthing the best cloud configurations for big data analytics. In 14th USENIX Symposium on Networked Systems Design and Implementation (NSDI'17), pages 469--482, 2017."
+  },
+  {
+   "key": "e_1_3_2_1_2_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/INFCOM.2012.6195716"
+  },
+  {
+   "key": "e_1_3_2_1_3_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/2898442.2898444"
+  },
+  {
+   "key": "e_1_3_2_1_4_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/2670979.2670999"
+  },
+  {
+   "key": "e_1_3_2_1_5_1",
+   "first-page": "177",
+   "volume-title": "USENIX Symposium on Networked Systems Design and Implementation (NSDI'19)",
+   "author": "Curino C.",
+   "year": "2019",
+   "unstructured": "C. Curino , S. Krishnan , K. Karanasos , S. Rao , G. M. Fumarola , B. Huang , K. Chaliparambil , A. Suresh , Y. Chen , S. Heddaya , : a federated resource manager for data-center scale analytics . In USENIX Symposium on Networked Systems Design and Implementation (NSDI'19) , pages 177 -- 192 , 2019 . C. Curino, S. Krishnan, K. Karanasos, S. Rao, G. M. Fumarola, B. Huang, K. Chaliparambil, A. Suresh, Y. Chen, S. Heddaya, et al. Hydra: a federated resource manager for data-center scale analytics. In USENIX Symposium on Networked Systems Design and Implementation (NSDI'19), pages 177--192, 2019."
+  },
+  {
+   "key": "e_1_3_2_1_6_1",
+   "first-page": "10",
+   "volume-title": "6th Conference on Symposium on Operating Systems Design & Implementation (OSDI'04)",
+   "author": "Dean J.",
+   "year": "2004",
+   "unstructured": "J. Dean and S. Ghemawat . MapReduce: simplified data processing on large clusters . In 6th Conference on Symposium on Operating Systems Design & Implementation (OSDI'04) , pages 10 -- 10 , San Francisco, CA , 2004 . USENIX Association. J. Dean and S. Ghemawat. MapReduce: simplified data processing on large clusters. In 6th Conference on Symposium on Operating Systems Design & Implementation (OSDI'04), pages 10--10, San Francisco, CA, 2004. USENIX Association."
+  },
+  {
+   "key": "e_1_3_2_1_7_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/2644865.2541941"
+  },
+  {
+   "key": "e_1_3_2_1_8_1",
+   "volume-title": "Towards a rigorous science of interpretable machine learning. arXiv preprint arXiv:1702.08608",
+   "author": "Doshi-Velez F.",
+   "year": "2017",
+   "unstructured": "F. Doshi-Velez and B. Kim . Towards a rigorous science of interpretable machine learning. arXiv preprint arXiv:1702.08608 , 2017 . F. Doshi-Velez and B. Kim. Towards a rigorous science of interpretable machine learning. arXiv preprint arXiv:1702.08608, 2017."
+  },
+  {
+   "key": "e_1_3_2_1_9_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1002/spe.2635"
+  },
+  {
+   "key": "e_1_3_2_1_10_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.future.2017.12.047"
+  },
+  {
+   "key": "e_1_3_2_1_11_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/s10723-016-9361-3"
+  },
+  {
+   "key": "e_1_3_2_1_12_1",
+   "first-page": "57",
+   "volume-title": "11th International Conference on Autonomic Computing (ICAC'14)",
+   "author": "Gandhi A.",
+   "year": "2014",
+   "unstructured": "A. Gandhi , P. Dube , A. Karve , A. Kochut , and L. Zhang . Adaptive, model-driven autoscaling for cloud applications . In 11th International Conference on Autonomic Computing (ICAC'14) , pages 57 -- 64 , 2014 . A. Gandhi, P. Dube, A. Karve, A. Kochut, and L. Zhang. Adaptive, model-driven autoscaling for cloud applications. In 11th International Conference on Autonomic Computing (ICAC'14), pages 57--64, 2014."
+  },
+  {
+   "key": "e_1_3_2_1_13_1",
+   "first-page": "9",
+   "volume-title": "International Conference on Network and Service Management",
+   "author": "Gong Z.",
+   "year": "2010",
+   "unstructured": "Z. Gong , X. Gu , and J. Wilkes . Press: predictive elastic resource scaling for cloud systems . In International Conference on Network and Service Management , pages 9 -- 16 . IEEE, 2010 . Z. Gong, X. Gu, and J. Wilkes. Press: predictive elastic resource scaling for cloud systems. In International Conference on Network and Service Management, pages 9--16. IEEE, 2010."
+  },
+  {
+   "key": "e_1_3_2_1_14_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/2619239.2626334"
+  },
+  {
+   "key": "e_1_3_2_1_15_1",
+   "volume-title": "Kubernetes vertical pod autoscaler: design proposal. https://github.com/kubernetes/community/blob/master/contributors/design-proposals/autoscaling/vertical-pod-autoscaler.md, kubernetes community",
+   "author": "Grygiel K.",
+   "year": "2018",
+   "unstructured": "K. Grygiel and M. Wielgus . Kubernetes vertical pod autoscaler: design proposal. https://github.com/kubernetes/community/blob/master/contributors/design-proposals/autoscaling/vertical-pod-autoscaler.md, kubernetes community , 2018 . Accessed 2019-11-04. K. Grygiel and M. Wielgus. Kubernetes vertical pod autoscaler: design proposal. https://github.com/kubernetes/community/blob/master/contributors/design-proposals/autoscaling/vertical-pod-autoscaler.md, kubernetes community, 2018. Accessed 2019-11-04."
+  },
+  {
+   "key": "e_1_3_2_1_16_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1186/s13677-016-0057-9"
+  },
+  {
+   "key": "e_1_3_2_1_17_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3030207.3030214"
+  },
+  {
+   "key": "e_1_3_2_1_18_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1016/j.future.2011.05.027"
+  },
+  {
+   "key": "e_1_3_2_1_19_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICCAC.2015.35"
+  },
+  {
+   "key": "e_1_3_2_1_20_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.23919/ICITST.2017.8356346"
+  },
+  {
+   "key": "e_1_3_2_1_21_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3127479.3132244"
+  },
+  {
+   "key": "e_1_3_2_1_22_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/s10723-014-9314-7"
+  },
+  {
+   "key": "e_1_3_2_1_23_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/BigData.2017.8258257"
+  },
+  {
+   "key": "e_1_3_2_1_24_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/CLOUD.2018.00144"
+  },
+  {
+   "key": "e_1_3_2_1_25_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/CLOUD.2019.00018"
+  },
+  {
+   "key": "e_1_3_2_1_26_1",
+   "first-page": "7",
+   "volume-title": "3rd ACM Symposium on Cloud Computing (SoCC'12)",
+   "author": "Reiss C.",
+   "unstructured": "C. Reiss , A. Tumanov , G. R. Ganger , R. H. Katz , and M. A. Kozuch . Heterogeneity and dynamicity of clouds at scale: Google trace analysis . In 3rd ACM Symposium on Cloud Computing (SoCC'12) , page 7 . ACM, 2012. C. Reiss, A. Tumanov, G. R. Ganger, R. H. Katz, and M. A. Kozuch. Heterogeneity and dynamicity of clouds at scale: Google trace analysis. In 3rd ACM Symposium on Cloud Computing (SoCC'12), page 7. ACM, 2012."
+  },
+  {
+   "key": "e_1_3_2_1_27_1",
+   "volume-title": "Google",
+   "author": "Reiss C.",
+   "year": "2011",
+   "unstructured": "C. Reiss , J. Wilkes , and J. L. Hellerstein . Google cluster-usage traces: format + schema. Technical report at https://github.com/google/cluster-data/ , Google , Mountain View, CA, USA , 2011 . C. Reiss, J. Wilkes, and J. L. Hellerstein. Google cluster-usage traces: format + schema. Technical report at https://github.com/google/cluster-data/, Google, Mountain View, CA, USA, 2011."
+  },
+  {
+   "key": "e_1_3_2_1_28_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/CLOUD.2011.42"
+  },
+  {
+   "key": "e_1_3_2_1_29_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/2465351.2465386"
+  },
+  {
+   "key": "e_1_3_2_1_30_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1109/ICDCS.2018.00096"
+  },
+  {
+   "key": "e_1_3_2_1_31_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3342195.3387517"
+  },
+  {
+   "key": "e_1_3_2_1_32_1",
+   "first-page": "5",
+   "volume-title": "Apache Hadoop YARN: Yet Another Resource Negotiator. In 4th ACM Symposium on Cloud Computing (SoCC'13)",
+   "author": "Vavilapalli V. K.",
+   "unstructured": "V. K. Vavilapalli , A. C. Murthy , C. Douglas , S. Agarwal , M. Konar , R. Evans , T. Graves , J. Lowe , H. Shah , S. Seth , Apache Hadoop YARN: Yet Another Resource Negotiator. In 4th ACM Symposium on Cloud Computing (SoCC'13) , page 5 . ACM, 2013. V. K. Vavilapalli, A. C. Murthy, C. Douglas, S. Agarwal, M. Konar, R. Evans, T. Graves, J. Lowe, H. Shah, S. Seth, et al. Apache Hadoop YARN: Yet Another Resource Negotiator. In 4th ACM Symposium on Cloud Computing (SoCC'13), page 5. ACM, 2013."
+  },
+  {
+   "key": "e_1_3_2_1_33_1",
+   "first-page": "363",
+   "volume-title": "13th USENIX Symposium on Networked Systems Design and Implementation (NSDI'16)",
+   "author": "Venkataraman S.",
+   "year": "2016",
+   "unstructured": "S. Venkataraman , Z. Yang , M. Franklin , B. Recht , and I. Stoica . Ernest: Efficient performance prediction for large-scale advanced analytics . In 13th USENIX Symposium on Networked Systems Design and Implementation (NSDI'16) , pages 363 -- 378 , 2016 . S. Venkataraman, Z. Yang, M. Franklin, B. Recht, and I. Stoica. Ernest: Efficient performance prediction for large-scale advanced analytics. In 13th USENIX Symposium on Networked Systems Design and Implementation (NSDI'16), pages 363--378, 2016."
+  },
+  {
+   "key": "e_1_3_2_1_34_1",
+   "first-page": "18",
+   "volume-title": "10th ACM European Conference on Computer Systems (EuroSys'15)",
+   "author": "Verma A.",
+   "unstructured": "A. Verma , L. Pedrosa , M. Korupolu , D. Oppenheimer , E. Tune , and J. Wilkes . Large-scale cluster management at Google with Borg . In 10th ACM European Conference on Computer Systems (EuroSys'15) , page 18 . ACM, 2015. A. Verma, L. Pedrosa, M. Korupolu, D. Oppenheimer, E. Tune, and J. Wilkes. Large-scale cluster management at Google with Borg. In 10th ACM European Conference on Computer Systems (EuroSys'15), page 18. ACM, 2015."
+  },
+  {
+   "key": "e_1_3_2_1_35_1",
+   "volume-title": "Google",
+   "author": "Wilkes J.",
+   "year": "2020",
+   "unstructured": "J. Wilkes . Google cluster usage traces v3. Technical report at https://github.com/google/cluster-data , Google , Mountain View, CA, USA , 2020 . J. Wilkes. Google cluster usage traces v3. Technical report at https://github.com/google/cluster-data, Google, Mountain View, CA, USA, 2020."
+  },
+  {
+   "key": "e_1_3_2_1_36_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/3127479.3131614"
+  },
+  {
+   "key": "e_1_3_2_1_37_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1007/10968987_3"
+  },
+  {
+   "key": "e_1_3_2_1_38_1",
+   "doi-asserted-by": "publisher",
+   "DOI": "10.1145/2465351.2465388"
+  }
+ ],
+ "event": {
+  "name": "EuroSys '20: Fifteenth EuroSys Conference 2020",
+  "location": "Heraklion Greece",
+  "acronym": "EuroSys '20",
+  "sponsor": [
+   "SIGOPS ACM Special Interest Group on Operating Systems"
+  ]
+ },
+ "container-title": [
+  "Proceedings of the Fifteenth European Conference on Computer Systems"
+ ],
+ "original-title": [],
+ "link": [
+  {
+   "URL": "https://dl.acm.org/doi/10.1145/3342195.3387524",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "text-mining"
+  },
+  {
+   "URL": "https://dl.acm.org/doi/pdf/10.1145/3342195.3387524",
+   "content-type": "unspecified",
+   "content-version": "vor",
+   "intended-application": "similarity-checking"
+  }
+ ],
+ "deposited": {
+  "date-parts": [
+   [
+    2025,
+    6,
+    18
+   ]
+  ],
+  "date-time": "2025-06-18T00:43:26Z",
+  "timestamp": 1750207406000
+ },
+ "score": 1,
+ "resource": {
+  "primary": {
+   "URL": "https://dl.acm.org/doi/10.1145/3342195.3387524"
+  }
+ },
+ "subtitle": [
+  "workload autoscaling at Google"
+ ],
+ "short-title": [],
+ "issued": {
+  "date-parts": [
+   [
+    2020,
+    4,
+    15
+   ]
+  ]
+ },
+ "references-count": 38,
+ "alternative-id": [
+  "10.1145/3342195.3387524",
+  "10.1145/3342195"
+ ],
+ "URL": "https://doi.org/10.1145/3342195.3387524",
+ "relation": {},
+ "subject": [],
+ "published": {
+  "date-parts": [
+   [
+    2020,
+    4,
+    15
+   ]
+  ]
+ },
+ "assertion": [
+  {
+   "value": "2020-04-17",
+   "order": 2,
+   "name": "published",
+   "label": "Published",
+   "group": {
+    "name": "publication_history",
+    "label": "Publication History"
+   }
+  }
+ ],
+ "fetched": "2026-12-22"
+}
