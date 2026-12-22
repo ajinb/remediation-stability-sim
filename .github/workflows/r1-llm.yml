@@ -1,0 +1,63 @@
+# Revision-1 closed-loop LLM runs (E3b+). One job per back end and model; each job
+# runs its cells one after another on its own kind cluster. Requested by committing
+# .github/r1-llm-run.json. The API key is exposed to the run step only.
+name: r1-llm
+
+on:
+  push:
+    branches: [revision-1]
+    paths: [.github/r1-llm-run.json]
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [cli, api]
+        model: [claude-haiku-4-5, claude-sonnet-5]
+    env:
+      STABILITY_DATA: ${{ github.workspace }}/out
+      KUBECONFIG: /home/runner/.kube/config
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with: {python-version: "3.11"}
+    - run: pip install -r requirements.txt
+    - name: Claude Code CLI
+      if: matrix.backend == 'cli'
+      run: npm install -g @anthropic-ai/claude-code
+    - name: kind cluster
+      uses: helm/kind-action@v1
+      with:
+        cluster_name: stability-lab
+        config: cluster/kind-config.yaml
+        wait: 120s
+    - name: preload image, record environment
+      run: |
+        docker exec stability-lab-control-plane crictl pull docker.io/library/redis:7-alpine
+        mkdir -p out/env
+        { echo "runner: $(nproc) vCPU"; kubectl version; pip show anthropic | head -2; claude --version || true; } 2>&1 | tee out/env/llm-${{ matrix.backend }}-${{ matrix.model }}.txt
+    - name: run
+      working-directory: llm
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      run: |
+        test -n "$ANTHROPIC_API_KEY" || { echo "secret missing"; exit 1; }
+        duration=$(jq -r .duration ../.github/r1-llm-run.json)
+        for rep in $(jq -r '.reps["${{ matrix.backend }}"][]' ../.github/r1-llm-run.json); do
+          for cond in stateless pulse; do
+            python closed_loop.py --backend ${{ matrix.backend }} --model ${{ matrix.model }} \
+              --condition $cond --slot 1 --rep $rep --duration $duration
+          done
+        done
+    - uses: actions/upload-artifact@v4
+      if: always()
+      with:
+        name: r1-llm-${{ matrix.backend }}-${{ matrix.model }}
+        path: out
+        retention-days: 90

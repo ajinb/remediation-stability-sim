@@ -62,8 +62,8 @@ MODEL_OPTS = {
 }
 
 
-def call(client: anthropic.Anthropic, model: str, system: str, user: str) -> dict:
-    output_config = {"format": {"type": "json_schema", "schema": SCHEMA}, **MODEL_OPTS.get(model, {})}
+def call(client: anthropic.Anthropic, model: str, system: str, user: str, schema: dict = SCHEMA) -> dict:
+    output_config = {"format": {"type": "json_schema", "schema": schema}, **MODEL_OPTS.get(model, {})}
     rec: dict = {"t_start": time.time()}
     t0 = time.monotonic()
     ttft = None

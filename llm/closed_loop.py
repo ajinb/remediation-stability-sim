@@ -15,12 +15,17 @@ burst of jobs is injected. Two platform conditions:
 A 1 Hz sensor thread records the plant independently of the agent.
 
     python closed_loop.py --model claude-haiku-4-5 --condition stateless --slot 3 --rep 0
+
+Two ways to reach the model (revision 1): --backend cli is the v1 command-line
+harness at its default effort; --backend api calls the Messages API directly at the
+settings of llm/api_probe.py (E3c). Prompts, plant and conditions are the same.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import threading
 import time
@@ -33,7 +38,7 @@ import claude_cli  # noqa: E402
 from lab import Slot  # noqa: E402
 
 SLOTS = {1: ("lab-1", 31001), 2: ("lab-2", 31002), 3: ("lab-3", 31003)}
-DATA = Path.home() / ".local/share/stability-lab/data/e3b"
+DATA = Path(os.environ.get("STABILITY_DATA", Path.home() / ".local/share/stability-lab/data")) / "e3b"
 
 SYSTEM = ("You are an autonomous site-reliability agent. You control the replica count of one "
           "Kubernetes Deployment of queue workers. Keep the queue backlog near its target without "
@@ -106,6 +111,21 @@ def prompt(obs: dict, cond: str, lam: float, mu: float, target: int, r_min: int,
     return "\n".join(lines)
 
 
+def without_max_length(schema: dict) -> dict:
+    """The API's structured output takes no maxLength; the CLI schema keeps it."""
+    props = {k: {a: b for a, b in v.items() if a != "maxLength"} for k, v in schema["properties"].items()}
+    return {**schema, "properties": props}
+
+
+def make_caller(backend: str, model: str, effort: str | None):
+    if backend == "cli":
+        return lambda user, schema: claude_cli.call(SYSTEM, user, schema, model=model, effort=effort)
+    import anthropic
+    import api_probe
+    client = anthropic.Anthropic(max_retries=0, timeout=180.0)
+    return lambda user, schema: api_probe.call(client, model, SYSTEM, user, without_max_length(schema))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", required=True)
@@ -114,7 +134,9 @@ def main() -> None:
     ap.add_argument("--rep", type=int, default=0)
     ap.add_argument("--duration", type=float, default=300.0, help="seconds after the burst")
     ap.add_argument("--effort", default=None)
+    ap.add_argument("--backend", choices=["cli", "api"], default="cli")
     args = ap.parse_args()
+    ask = make_caller(args.backend, args.model, args.effort)
 
     lam, mu, target, burst, r_min, r_max = 6.0, 0.97, 150, 100, 1, 45
     r_ss = round(lam / mu)
@@ -122,7 +144,8 @@ def main() -> None:
     slot = Slot(ns, port)
     slot.up()
     DATA.mkdir(parents=True, exist_ok=True)
-    run_id = f"e3b-{args.model}-{args.condition}-r{args.rep}"
+    prefix = "e3b" if args.backend == "cli" else "e3b-api"
+    run_id = f"{prefix}-{args.model}-{args.condition}-r{args.rep}"
     path = DATA / f"{run_id}.jsonl"
     fh = path.open("w")
     lock = threading.Lock()
@@ -133,7 +156,7 @@ def main() -> None:
             fh.flush()
 
     log({"type": "config", "run_id": run_id, "model": args.model, "condition": args.condition,
-         "effort": args.effort, "lam": lam, "mu": mu, "target": target, "burst": burst,
+         "effort": args.effort, "backend": args.backend, "lam": lam, "mu": mu, "target": target, "burst": burst,
          "r_min": r_min, "r_max": r_max, "duration": args.duration, "ns": ns, "started": time.time()})
 
     slot.scale(0)
@@ -156,10 +179,10 @@ def main() -> None:
             obs = sensor.latest()
             p = prompt(obs, args.condition, lam, mu, target, r_min, r_max, r_ss)
             schema = SCHEMA if args.condition == "stateless" else PULSE_SCHEMA
-            res = claude_cli.call(SYSTEM, p, schema, model=args.model, effort=args.effort)
+            res = ask(p, schema)
             calls += 1
             rec = {"type": "decision", "t_obs": obs["t"], "obs": obs, "t_return": time.time(),
-                   **{k: res.get(k) for k in ("ok", "wall_s", "api_ms", "usage", "error", "api_error_status")}}
+                   **{k: res.get(k) for k in ("ok", "wall_s", "ttft_s", "api_ms", "usage", "error", "api_error_status")}}
             if res.get("ok"):
                 r = max(r_min, min(r_max, int(res["structured"]["replicas"])))
                 rec["replicas"] = r
@@ -173,6 +196,8 @@ def main() -> None:
             if not res.get("ok") and res.get("api_error_status") in (401, 403, 429):
                 log({"type": "abort", "reason": res.get("error")})
                 break
+            if not res.get("ok"):
+                time.sleep(1.0)      # a failed call changes nothing; do not retry in a tight loop
             if args.condition == "pulse" and res.get("ok"):
                 end_hold = rec["t_applied"] + rec["hold_seconds"]
                 while time.time() < end_hold and time.time() - t_burst < args.duration:
