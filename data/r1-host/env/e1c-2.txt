@@ -1,0 +1,6 @@
+runner: 4 vCPU, 15 GiB
+kind v0.31.0 go1.25.5 linux/amd64
+Client Version: v1.35.0
+Kustomize Version: v5.7.1
+Server Version: v1.35.0
+Linux ip-10-0-130-50 7.0.0-1021-aws #22-Ubuntu SMP PREEMPT Wed Dec  2 13:39:49 UTC 2026 x86_64 GNU/Linux

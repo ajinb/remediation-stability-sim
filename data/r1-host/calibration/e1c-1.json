@@ -1,0 +1,13 @@
+{
+  "mu_per_worker_at_10": 0.9808183991711467,
+  "mu_per_worker_at_25": 1.0165417864529602,
+  "scale_up_lag_s": 2.5039896965026855,
+  "scale_up_all_running_s": 2.0035109519958496,
+  "mu_per_worker_at_8": 1.0166591221300791,
+  "scale_down_lag_s": 1.5035669803619385,
+  "samples": {
+    "steady10": 180,
+    "up": 120,
+    "down": 120
+  }
+}
