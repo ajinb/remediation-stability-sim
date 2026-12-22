@@ -1,0 +1,8 @@
+runner: 4 vCPU
+Client Version: v1.35.0
+Kustomize Version: v5.7.1
+Server Version: v1.35.0
+Name: anthropic
+Version: 2.24.0
+ERROR: Pipe to stdout was broken
+/home/runner/work/_temp/763f7f28-2f62-44fa-959d-428ad6d209fc.sh: line 3: claude: command not found

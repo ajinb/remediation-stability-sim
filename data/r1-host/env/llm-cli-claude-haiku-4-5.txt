@@ -1,0 +1,8 @@
+runner: 4 vCPU
+Client Version: v1.35.0
+Kustomize Version: v5.7.1
+Server Version: v1.35.0
+Name: anthropic
+Version: 2.24.0
+ERROR: Pipe to stdout was broken
+2.1.355 (Claude Code)
