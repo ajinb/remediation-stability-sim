@@ -1,1 +1,1 @@
-{"experiments": "recal,e2b,e6", "reps": 3, "note": "wave 1: grids that do not depend on the boundary margins, plus host calibration; e1b/e1c/e5 wait for the calibrated plant"}
+{"experiments": "e1b,e1c,e5", "reps": 3, "note": "wave 2: boundary cells, slow-start plant and KEDA, grids as pre-registered 2026-12-20"}

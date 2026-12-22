@@ -41,3 +41,18 @@ the defaults to slow the loop and is reported as an observation, not a test.
 
 Where the twin and the analytic limit disagree (e1b L1 m1.05 and L5 m0.95, both
 within 5 % of the limit), the cluster result is reported against both.
+
+## Note added 2026-12-22, before any E1b, E1c or E5 run
+
+Grids, gains, predictions and the verdict rule above are unchanged.
+
+- **Host check.** `cluster/calibrate.py` on a GitHub-hosted runner gives 1.006 jobs/s
+  per worker at 10 and 25 workers, scale-up lag 2.76 s and scale-down lag 1.51 s. The
+  v1 host gave 0.983 / 1.020 jobs/s, 2.82 s and 1.55 s. The v1 plant constants are kept.
+- **phi depends on the size of the scaling step.** Fitted per run on the v1 E1 traces
+  (`cluster/identify.py`), phi ranges from -0.08 to 0.45: near 0 where replica changes
+  are small, higher in most runs with large ones. The two short smoke runs on the new
+  host (small changes) give 0.04, in line with v1.
+- **Consequence for E1b.** The limits use phi = 0.3, as in v1. For phi = 0 the limit is
+  higher, and the 1.05 cells sit at 0.97 (L = 1), 0.97 (L = 2), 0.99 (L = 3) and 1.00
+  (L = 5) of it. Results will be reported against both limits.
