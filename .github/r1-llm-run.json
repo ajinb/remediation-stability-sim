@@ -1,1 +1,1 @@
-{"reps": {"cli": [90], "api": [90]}, "duration": 60, "note": "trial: one short run per cell, not data"}
+{"reps": {"cli": [2, 3, 4], "api": [0, 1, 2]}, "duration": 300, "note": "E3b+: full runs. Scored with the v1 rule (paper/tables.py e3b_metrics: within 20 jobs for 40 s, then within 50). CLI reps 2-4 extend v1 reps 0-1"}
