@@ -113,10 +113,11 @@ def run_one(slot: Slot, cfg: RunConfig, out: Path) -> None:
     finally:
         producer.stop()
         producer.join(timeout=2)
+        # read the HPA before the scaler is removed: KEDA deletes it with the ScaledObject
+        hpa = kubectl("-n", slot.ns, "get", "hpa", "keda-hpa-worker", "-o", "json", check=False)
         remove_scaler(slot.ns)
         slot.scale(0)
-        log({"type": "end", "ended": clock.time(),
-             "hpa": kubectl("-n", slot.ns, "get", "hpa", "-o", "json", check=False)[:2000]})
+        log({"type": "end", "ended": clock.time(), "hpa": json.loads(hpa) if hpa.strip() else None})
         fh.close()
 
 
